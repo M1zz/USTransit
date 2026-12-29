@@ -1,0 +1,53 @@
+# Xcode 프로젝트의 원본. USTransit.xcodeproj 는 여기서 만든다: xcodegen generate
+name: USTransit
+options:
+  bundleIdPrefix: com.leeo
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: QGAQ3AY3R3
+    CODE_SIGN_STYLE: Automatic
+targets:
+  USTransit:
+    type: application
+    platform: iOS
+    sources:
+      - USTransit
+    configFiles:
+      Debug: Config/Version.xcconfig
+      Release: Config/Version.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leeo.ustransit
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 미국길찾기
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+  USTransitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - USTransitTests
+    dependencies:
+      - target: USTransit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.leeo.ustransit.tests
+schemes:
+  USTransit:
+    build:
+      targets:
+        USTransit: all
+        USTransitTests: [test]
+    test:
+      targets:
+        - USTransitTests
