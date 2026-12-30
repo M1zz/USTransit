@@ -559,3 +559,19 @@ https://m1zz.github.io/USTransit/de/
 
 <!-- 남이 만든 노선 자료가 들어 있고 쓸 권리가 있다(README 의 자료 이용 조건). 사용자가 2026-12-30 에 확인했다. -->
 있음
+
+## 심사 메모
+
+1. Screen recording: attached to our reply in App Store Connect. It was captured on a physical iPhone 16 and starts from launching the app.
+
+2. Purpose and audience: this app is for visitors from abroad riding the New York City Subway for the first time. It answers three questions that a first-time rider cannot answer from a map alone: which line to take, where to change, and how many stops to ride. It also includes a short guide to how riding works in New York (OMNY tap to pay, platforms and exits).
+
+3. How to use: no account, login or setup is needed. Open the app, tap From and pick a station or a place (airports and sights are listed at the top), tap To and pick the destination, then tap a route to see each ride and change. The Lines tab lists every line and its stations, the Map tab shows the network, and the About tab has the first-ride guide, the roadmap, feedback and data sources.
+
+4. External services: Station and line data come from the GTFS feed published by the Metropolitan Transportation Authority (MTA). The data is bundled in the app; the app does not call MTA servers. Route search runs on the device. Feedback that a user chooses to send, and anonymous usage counts, go to our own iCloud (CloudKit) container. There is no authentication service, payment processor, advertising or AI service.
+
+5. Regions: the app works the same way in every region. Only the display language changes (Korean, English, Japanese, Simplified and Traditional Chinese, Spanish, French, German).
+
+6. Third-party material: The MTA publishes its GTFS feed for developers to redistribute under its data feed terms. The required notice is shown in the app (About tab, Data source) and on the support page, and the app states that it is not licensed by or affiliated with the MTA.
+
+7. In-App Purchase: none. The app is free and has no purchases, subscriptions or ads.
