@@ -81,9 +81,9 @@ struct RoutePlanner {
     func routes(from: Station, to: Station) -> [Route] {
         guard from.group != to.group else { return [] }
         var found: [Route] = []
-        // 갈아타는 값을 크게 치면 덜 갈아타는 길이 나온다
+        // 갈아타는 값을 크게 치면 덜 갈아타는 길이 나온다. 보이는 것이 같은 길(id)은 한 번만 담는다
         for cost in [Self.transferMinutes, 30] {
-            if let route = route(from: from, to: to, transferCost: cost), !found.contains(route) { found.append(route) }
+            if let route = route(from: from, to: to, transferCost: cost), !found.contains(where: { $0.id == route.id }) { found.append(route) }
         }
         // 더 느린데 갈아타기도 줄지 않는 길은 보일 까닭이 없다
         return found

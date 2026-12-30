@@ -1,0 +1,40 @@
+{
+  "features": [
+    {
+      "id": "route",
+      "title": "길찾기",
+      "test": "USTransitTests/RoutePlannerTests/testKnownTripIsFound",
+      "steps": [
+        "출발역과 도착역을 고른다"
+      ],
+      "expect": "타는 노선과 내릴 역이 차례대로 나온다"
+    },
+    {
+      "id": "route-connected",
+      "title": "찾은 길이 끊기지 않음",
+      "test": "USTransitTests/RoutePlannerTests/testRoutesAreConnected",
+      "steps": [
+        "여러 역 쌍으로 길을 찾는다"
+      ],
+      "expect": "모든 구간이 앞 구간의 내린 역에서 이어진다"
+    },
+    {
+      "id": "board-destination",
+      "title": "전광판 행선지",
+      "test": "USTransitTests/RoutePlannerTests/testRealBoardDestinations",
+      "steps": [
+        "실제 전광판에 뜨는 행선지로 맞춰 본다"
+      ],
+      "expect": "내 역에 가는 열차의 행선지만 타도 된다고 나온다"
+    },
+    {
+      "id": "network",
+      "title": "노선 자료",
+      "test": "USTransitTests/RoutePlannerTests/testEveryStopIsAKnownStation",
+      "steps": [
+        "노선 탭을 연다"
+      ],
+      "expect": "모든 노선의 역이 자료에 있는 역이다"
+    }
+  ]
+}

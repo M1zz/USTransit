@@ -5,6 +5,7 @@ struct PlannerView: View {
     @AppStorage("planner.from") private var fromID = ""
     @AppStorage("planner.to") private var toID = ""
     @State private var picking: Field?
+    @State private var path: [Route] = []
 
     private enum Field: Identifiable {
         case from, to
@@ -16,7 +17,7 @@ struct PlannerView: View {
     private var to: Station? { Network.shared.station(toID) }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 Section {
                     field("출발", station: from) { picking = .from }
@@ -61,6 +62,14 @@ struct PlannerView: View {
                     if field == .from { fromID = station.id } else { toID = station.id }
                 }
             }
+            #if DEBUG
+            // 스토어 그림용: `-openFirstRoute` 로 켜면 첫 번째 길을 바로 연다
+            .task {
+                guard ProcessInfo.processInfo.arguments.contains("-openFirstRoute"), let from, let to,
+                      let first = Self.planner.routes(from: from, to: to).first else { return }
+                path = [first]
+            }
+            #endif
         }
     }
 

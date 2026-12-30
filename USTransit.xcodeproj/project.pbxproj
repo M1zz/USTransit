@@ -9,18 +9,24 @@
 /* Begin PBXBuildFile section */
 		037D5B6F41ADE2CB09FCD0BD /* NetworkMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DF5639EFFCEF122161D0E0 /* NetworkMapView.swift */; };
 		07EA159B61BB81B4642F32B7 /* network.json in Resources */ = {isa = PBXBuildFile; fileRef = ACDD9C08C02A78E2796CF424 /* network.json */; };
+		13D037A221246C54C62FDD98 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9294865FA21C2D2377389FA3 /* InfoPlist.xcstrings */; };
+		35BC8F3B9BC05A719AA5974B /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1E073D28DFF6C30BE313909E /* AppShortcuts.xcstrings */; };
 		494A350E806D7C0C65D5EE62 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13471C3E20E174727540618 /* AboutView.swift */; };
 		4A726562A58544BF8B7123F3 /* City.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0FB6F15128A3D5EF183F893 /* City.swift */; };
 		4A9E7B7511CA2E987AF1FF27 /* Network.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B613823CC49AA51C7AB4684 /* Network.swift */; };
+		55A3866A777B701A0B1DA707 /* USTransitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B501F17B1E87856865A264A /* USTransitApp.swift */; };
 		560AB15EF68AE148934FB0F2 /* PlannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D08330D703E037DE6A0EFDF /* PlannerView.swift */; };
 		5665DC87F6FA51EB0158E075 /* LinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 260DF90FEAB4577E91AA270A /* LinesView.swift */; };
 		5D21333C5A314A7179B282D4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5884AAEE09598877CE2811BC /* Assets.xcassets */; };
+		67F9554A5B3FB13F69F5915E /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = A4EE2C98EDBC70563A129FE8 /* LeeoKit */; };
 		77534FDF3AE4F5143AD89A06 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D207B755EBCFDFAFE33159F /* RootView.swift */; };
-		AE7518EED3BF775029C064B0 /* USTransitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DBAAD4EA039E176104E129C /* USTransitApp.swift */; };
+		A7851660675C4AE3D090B281 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 22FAE0785D9A2811193E9A71 /* PrivacyInfo.xcprivacy */; };
 		B8773A3D8D1878D9A4F38BA8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A68A6BF03C095ADA3E2A018D /* Localizable.xcstrings */; };
 		BFB9CCD82B0D70B233AA5A28 /* RoutePlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3778592FB7EF0E6192E68655 /* RoutePlannerTests.swift */; };
 		C05EDD9B46D95EEA111811AC /* RoutePlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E3224F913C5E6EE411C3D24 /* RoutePlanner.swift */; };
 		DE1060319F1A1A36E124E93E /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455020ECCF8CA0B12FEF208B /* Components.swift */; };
+		E678BA26DD834D3BD0BB2DEE /* TransitIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81D610942E18840DDFD319ED /* TransitIntents.swift */; };
+		F0D008CCCD0679B3AAB39B00 /* USTransitSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A70A72CD32771D38898DCF /* USTransitSpec.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,7 +40,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1B501F17B1E87856865A264A /* USTransitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USTransitApp.swift; sourceTree = "<group>"; };
+		1E073D28DFF6C30BE313909E /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		1E3224F913C5E6EE411C3D24 /* RoutePlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlanner.swift; sourceTree = "<group>"; };
+		22FAE0785D9A2811193E9A71 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		24EF471C9943FD514A9C46C4 /* USTransit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = USTransit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		260DF90FEAB4577E91AA270A /* LinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinesView.swift; sourceTree = "<group>"; };
 		3778592FB7EF0E6192E68655 /* RoutePlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlannerTests.swift; sourceTree = "<group>"; };
@@ -44,14 +53,28 @@
 		6B7808AB5078CC9B8791FD5C /* USTransitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = USTransitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6D207B755EBCFDFAFE33159F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		7D08330D703E037DE6A0EFDF /* PlannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerView.swift; sourceTree = "<group>"; };
+		81D610942E18840DDFD319ED /* TransitIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransitIntents.swift; sourceTree = "<group>"; };
 		8B613823CC49AA51C7AB4684 /* Network.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network.swift; sourceTree = "<group>"; };
-		8DBAAD4EA039E176104E129C /* USTransitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USTransitApp.swift; sourceTree = "<group>"; };
+		9294865FA21C2D2377389FA3 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		A13471C3E20E174727540618 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		A68A6BF03C095ADA3E2A018D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		ACDD9C08C02A78E2796CF424 /* network.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = network.json; sourceTree = "<group>"; };
+		C0A70A72CD32771D38898DCF /* USTransitSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USTransitSpec.swift; sourceTree = "<group>"; };
 		E0DF5639EFFCEF122161D0E0 /* NetworkMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMapView.swift; sourceTree = "<group>"; };
+		E0EE8C91F91A2817E863935C /* USTransit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = USTransit.entitlements; sourceTree = "<group>"; };
 		E0FB6F15128A3D5EF183F893 /* City.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = City.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6EA5554C6BE37320781E013C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67F9554A5B3FB13F69F5915E /* LeeoKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		29567446DFFB11C7C9E67A3C /* Products */ = {
@@ -61,6 +84,16 @@
 				6B7808AB5078CC9B8791FD5C /* USTransitTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		3633B7410F6C188CD7F6D40E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				81D610942E18840DDFD319ED /* TransitIntents.swift */,
+				1B501F17B1E87856865A264A /* USTransitApp.swift */,
+				C0A70A72CD32771D38898DCF /* USTransitSpec.swift */,
+			);
+			path = App;
 			sourceTree = "<group>";
 		};
 		55F3D24459FF932C435D0805 /* USTransitTests */ = {
@@ -107,7 +140,9 @@
 		CD447228A864159E434AA695 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				1E073D28DFF6C30BE313909E /* AppShortcuts.xcstrings */,
 				5884AAEE09598877CE2811BC /* Assets.xcassets */,
+				9294865FA21C2D2377389FA3 /* InfoPlist.xcstrings */,
 				A68A6BF03C095ADA3E2A018D /* Localizable.xcstrings */,
 				ACDD9C08C02A78E2796CF424 /* network.json */,
 			);
@@ -117,7 +152,9 @@
 		E23B2B6B04FC1DF5DD2AC00C /* USTransit */ = {
 			isa = PBXGroup;
 			children = (
-				8DBAAD4EA039E176104E129C /* USTransitApp.swift */,
+				22FAE0785D9A2811193E9A71 /* PrivacyInfo.xcprivacy */,
+				E0EE8C91F91A2817E863935C /* USTransit.entitlements */,
+				3633B7410F6C188CD7F6D40E /* App */,
 				67916DCF61FA38332290AF75 /* Data */,
 				7447F6BE2521A6968C58205F /* Features */,
 				CD447228A864159E434AA695 /* Resources */,
@@ -160,6 +197,7 @@
 			buildPhases = (
 				2411558A2E00ED8E813B494E /* Sources */,
 				E4464058BA3C5A90A2CF9178 /* Resources */,
+				6EA5554C6BE37320781E013C /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -167,6 +205,7 @@
 			);
 			name = USTransit;
 			packageProductDependencies = (
+				A4EE2C98EDBC70563A129FE8 /* LeeoKit */,
 			);
 			productName = USTransit;
 			productReference = 24EF471C9943FD514A9C46C4 /* USTransit.app */;
@@ -201,6 +240,9 @@
 			);
 			mainGroup = C36292A40E2765A42357F0EB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4D397AAE07B948B740741073 /* XCRemoteSwiftPackageReference "LeeoKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 29567446DFFB11C7C9E67A3C /* Products */;
 			projectDirPath = "";
@@ -217,8 +259,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				35BC8F3B9BC05A719AA5974B /* AppShortcuts.xcstrings in Resources */,
 				5D21333C5A314A7179B282D4 /* Assets.xcassets in Resources */,
+				13D037A221246C54C62FDD98 /* InfoPlist.xcstrings in Resources */,
 				B8773A3D8D1878D9A4F38BA8 /* Localizable.xcstrings in Resources */,
+				A7851660675C4AE3D090B281 /* PrivacyInfo.xcprivacy in Resources */,
 				07EA159B61BB81B4642F32B7 /* network.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -239,7 +284,9 @@
 				560AB15EF68AE148934FB0F2 /* PlannerView.swift in Sources */,
 				77534FDF3AE4F5143AD89A06 /* RootView.swift in Sources */,
 				C05EDD9B46D95EEA111811AC /* RoutePlanner.swift in Sources */,
-				AE7518EED3BF775029C064B0 /* USTransitApp.swift in Sources */,
+				E678BA26DD834D3BD0BB2DEE /* TransitIntents.swift in Sources */,
+				55A3866A777B701A0B1DA707 /* USTransitApp.swift in Sources */,
+				F0D008CCCD0679B3AAB39B00 /* USTransitSpec.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -391,6 +438,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = USTransit/USTransit.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "미국길찾기";
@@ -413,6 +461,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = USTransit/USTransit.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "미국길찾기";
@@ -494,6 +543,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4D397AAE07B948B740741073 /* XCRemoteSwiftPackageReference "LeeoKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A4EE2C98EDBC70563A129FE8 /* LeeoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D397AAE07B948B740741073 /* XCRemoteSwiftPackageReference "LeeoKit" */;
+			productName = LeeoKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DA55BB8D51ED1756A4F1F86D /* Project object */;
 }

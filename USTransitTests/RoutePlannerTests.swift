@@ -34,7 +34,9 @@ final class RoutePlannerTests: XCTestCase {
         var found = 0
         for from in sample {
             for to in sample where from.group != to.group {
-                for route in planner.routes(from: from, to: to) {
+                let routes = planner.routes(from: from, to: to)
+                XCTAssertEqual(Set(routes.map(\.id)).count, routes.count, "같은 길이 두 번 나온다: \(from.name) → \(to.name)")
+                for route in routes {
                     found += 1
                     let label = "\(from.name) → \(to.name)"
                     XCTAssertEqual(route.rides.first?.boarding.group, from.group, label)

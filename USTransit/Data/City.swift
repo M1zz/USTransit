@@ -18,7 +18,7 @@ enum City {
         Fear(symbol: "tram.fill", text: "같은 승강장에 여러 노선이 와요"),
     ]
     /// 자료를 쓰는 조건으로 보여야 하는 출처 표시.
-    static let credit = "Subway data: Metropolitan Transportation Authority (MTA) GTFS."
+    static let credit = "Subway data obtained from the Metropolitan Transportation Authority (MTA) and redistributed by this app. This app is not licensed by or affiliated with the MTA."
     static let region = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 40.73, longitude: -73.95),
         span: MKCoordinateSpan(latitudeDelta: 0.35, longitudeDelta: 0.35))

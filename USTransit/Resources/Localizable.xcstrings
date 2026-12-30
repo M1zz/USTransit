@@ -530,38 +530,6 @@
         }
       }
     },
-    "비추면 맞다, 아니다를 알려 드려요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Point your camera and we tell you yes or no"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비추면 맞다, 아니다를 알려 드려요"
-          }
-        }
-      }
-    },
-    "아직 만드는 중이에요. 요금과 카메라 확인은 다음에 들어가요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Still being built. Fares and the camera check come next"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아직 만드는 중이에요. 요금과 카메라 확인은 다음에 들어가요"
-          }
-        }
-      }
-    },
     "자료 출처" : {
       "localizations" : {
         "en" : {
@@ -696,6 +664,122 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trains that end at these stations work too"
+          }
+        }
+      }
+    },
+    "길찾기 열기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Route Planner"
+          }
+        }
+      }
+    },
+    "갈 곳을 고르는 화면을 열어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the screen where you pick where to go"
+          }
+        }
+      }
+    },
+    "어느 행선지 열차를 타야 하는지 알려 드려요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Know which train to board, by the destination on its sign"
+          }
+        }
+      }
+    },
+    "전광판을 비춰서 확인" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check a departure board with the camera"
+          }
+        }
+      }
+    },
+    "승강장에서 전광판을 비추면 이 열차를 타도 되는지 알려 드려요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point the camera at the board on the platform to see whether this train is yours."
+          }
+        }
+      }
+    },
+    "요금을 금액으로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fares in real amounts"
+          }
+        }
+      }
+    },
+    "가는 길마다 얼마가 드는지 보여 드려요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what each route costs."
+          }
+        }
+      }
+    },
+    "실제 시간표로 걸리는 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journey times from real timetables"
+          }
+        }
+      }
+    },
+    "지금은 거리로 어림한 시간이에요. 시간표를 넣어 더 맞게 알려 드려요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Times are estimated from distance for now. Timetables will make them closer."
+          }
+        }
+      }
+    },
+    "걸리는 시간은 거리로 어림한 값이에요. 운행 정보는 역의 안내를 따라 주세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journey times are estimates based on distance. For service changes, follow the notices in the station"
+          }
+        }
+      }
+    },
+    "Find a Route" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find a Route"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "길 찾기"
           }
         }
       }
