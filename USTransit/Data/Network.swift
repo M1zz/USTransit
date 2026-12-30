@@ -66,6 +66,8 @@ final class Network {
     private let byID: [String: Station]
     private let served: [String: [Line]]
     private let grouped: [String: [Station]]
+    /// 역 이름을 쓰는 사람의 글자로 읽은 소리 (readings.json). 그 언어 자료가 없으면 비어 있다.
+    private let readings: [String: String]
 
     private struct File: Codable {
         let source: String
@@ -89,6 +91,28 @@ final class Network {
         }
         self.served = served
         grouped = Dictionary(grouping: file.stations, by: \.group)
+        readings = Self.readings(in: bundle, languages: Locale.preferredLanguages)
+    }
+
+    /// 쓰는 사람의 언어에 맞는 읽는 소리 표. 중국어는 간체와 번체를 가린다.
+    static func readings(in bundle: Bundle, languages: [String]) -> [String: String] {
+        guard let url = bundle.url(forResource: "readings", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let all = try? JSONDecoder().decode([String: [String: String]].self, from: data),
+              let language = languages.first else { return [:] }
+        let locale = Locale(identifier: language)
+        let code = locale.language.languageCode?.identifier ?? ""
+        if code == "zh" {
+            let traditional = locale.language.script == .hanTraditional || ["TW", "HK", "MO"].contains(locale.region?.identifier ?? "")
+            return all[traditional ? "zh-Hant" : "zh-Hans"] ?? [:]
+        }
+        return all[code] ?? [:]
+    }
+
+    /// 표지판에 적힌 이름을 내 글자로 읽은 소리. 이름과 같거나 자료가 없으면 nil.
+    func reading(of station: Station) -> String? {
+        guard let reading = readings[station.id], reading != station.name else { return nil }
+        return reading
     }
 
     func station(_ id: String) -> Station? { byID[id] }

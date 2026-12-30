@@ -22,9 +22,21 @@ struct StationRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(station.name).font(.body.weight(.semibold))
+            StationReading(station: station)
             LineBadges(lines: Network.shared.lines(at: station))
         }
         .padding(.vertical, 2)
+    }
+}
+
+/// 역 이름을 내 글자로 읽은 소리: 표지판의 이름 아래에 옅게 둔다. 자료가 없으면 아무것도 그리지 않는다.
+struct StationReading: View {
+    let station: Station
+
+    var body: some View {
+        if let reading = Network.shared.reading(of: station) {
+            Text(verbatim: reading).font(.body).foregroundStyle(.secondary)
+        }
     }
 }
 
@@ -93,7 +105,7 @@ struct StationPicker: View {
     private var stations: [Station] {
         let all = Network.shared.stations
         guard !trimmed.isEmpty else { return all }
-        return all.filter { matches($0.name) }
+        return all.filter { matches($0.name) || matches(Network.shared.reading(of: $0) ?? "") }
     }
 
     /// 찾는 말이 이 글에 들어 있는지: 대소문자와 악센트는 가리지 않는다.

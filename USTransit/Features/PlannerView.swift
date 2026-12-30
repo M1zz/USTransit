@@ -80,6 +80,7 @@ struct PlannerView: View {
                 Text(title).font(.body).foregroundStyle(.secondary)
                 if let station {
                     Text(station.name).font(.title2.weight(.heavy)).foregroundStyle(.primary)
+                    StationReading(station: station)
                 } else {
                     Text("역을 고르세요").font(.title2.weight(.heavy)).foregroundStyle(.tint)
                 }
@@ -131,6 +132,7 @@ struct RouteDetailView: View {
                             LineBadge(line: ride.line)
                             Text(ride.boarding.name).font(.title3.weight(.heavy))
                         }
+                        StationReading(station: ride.boarding)
                         Text("이 행선지가 적힌 열차를 타세요").font(.body).foregroundStyle(.secondary)
                         ForEach(ride.towards, id: \.self) { end in
                             Label {
@@ -155,7 +157,10 @@ struct RouteDetailView: View {
                         Text("\(ride.stopCount)개 역을 가요").font(.body)
                     }
                     Label {
-                        Text("\(ride.alighting.name)에서 내려요").font(.title3.weight(.heavy))
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("\(ride.alighting.name)에서 내려요").font(.title3.weight(.heavy))
+                            StationReading(station: ride.alighting)
+                        }
                     } icon: {
                         Image(systemName: "figure.walk.departure")
                     }
