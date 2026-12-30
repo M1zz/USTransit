@@ -37,13 +37,23 @@ struct Ride: Hashable, Identifiable {
 }
 
 struct Route: Hashable, Identifiable {
+    /// 사람이 고른 역. 통로로 이어진 옆 역에서 타거나 내리는 길이면 rides 의 끝과 다르다.
+    let from: Station
+    let to: Station
     let rides: [Ride]
 
     var id: String { rides.map(\.id).joined(separator: "|") }
     var transfers: Int { rides.count - 1 }
+    /// 고른 역이 아닌 옆 역에서 타야 하면 그 역
+    var walkToBoard: Station? { rides[0].boarding == from ? nil : rides[0].boarding }
+    /// 옆 역에서 내려 걸어가야 하면 참
+    var walksAtEnd: Bool { rides[rides.count - 1].alighting != to }
     var stopCount: Int { rides.map(\.stopCount).reduce(0, +) }
-    /// 거리로 어림한 시간: 타는 시간에 갈아탈 때마다 5분.
-    var minutes: Int { Int((rides.map(\.minutes).reduce(0, +) + Double(transfers) * RoutePlanner.transferMinutes).rounded()) }
+    /// 거리로 어림한 시간: 타는 시간에 갈아탈 때마다 5분, 앞뒤로 옆 역까지 걷는 시간.
+    var minutes: Int {
+        let walk = RoutePlanner.walkMinutes(from, rides[0].boarding) + RoutePlanner.walkMinutes(rides[rides.count - 1].alighting, to)
+        return Int((rides.map(\.minutes).reduce(0, +) + Double(transfers) * RoutePlanner.transferMinutes + walk).rounded())
+    }
 }
 
 /// 가장 빠른 길과 덜 갈아타는 길을 찾는다.
@@ -118,13 +128,17 @@ struct RoutePlanner {
                 }
             }
             if u >= nodes.count {
-                for v in atHub[u - nodes.count] { relax(v, transferCost / 2) }
+                for v in atHub[u - nodes.count] {
+                    let walk = u == start ? station(at: v).map { Self.walkMinutes(from, $0) } ?? 0 : 0
+                    relax(v, transferCost / 2 + walk)
+                }
             } else {
                 let n = nodes[u]
-                let count = network.lines[n.line].patterns[n.pattern].stops.count
+                let line = network.lines[n.line], pattern = line.patterns[n.pattern]
+                let count = pattern.stops.count
                 if let here = station(at: u) {
-                    if let h = hub[here.group] { relax(h, transferCost / 2) }
-                    for step in [-1, 1] where (0..<count).contains(n.index + step) {
+                    if let h = hub[here.group] { relax(h, transferCost / 2 + (h == goal ? Self.walkMinutes(here, to) : 0)) }
+                    for step in line.isOneWay(pattern) ? [1] : [-1, 1] where (0..<count).contains(n.index + step) {
                         if let next = station(at: u + step) { relax(u + step, Self.minutes(here, next)) }
                     }
                 }
@@ -149,7 +163,7 @@ struct RoutePlanner {
                 run = []
             }
         }
-        return rides.isEmpty ? nil : Route(rides: rides)
+        return rides.isEmpty ? nil : Route(from: from, to: to, rides: rides)
     }
 
     private func ride(_ run: [Int]) -> Ride {
@@ -160,7 +174,8 @@ struct RoutePlanner {
     func ride(on lineID: String, from: Station, to: Station) -> Ride? {
         guard let line = network.lines.first(where: { $0.id == lineID }) else { return nil }
         for pattern in line.patterns {
-            guard let i = pattern.stops.firstIndex(of: from.id), let j = pattern.stops.lastIndex(of: to.id), i != j else { continue }
+            guard let i = pattern.stops.firstIndex(of: from.id), let j = pattern.stops.lastIndex(of: to.id), i != j,
+                  i < j || !line.isOneWay(pattern) else { continue }
             let ids = i < j ? Array(pattern.stops[i...j]) : Array(pattern.stops[j...i].reversed())
             return ride(on: line, stops: ids.compactMap(network.station))
         }
@@ -175,7 +190,7 @@ struct RoutePlanner {
         var elsewhere = Set<String>()
         for pattern in line.patterns {
             guard let i = pattern.stops.firstIndex(of: first) else { continue }
-            guard let j = pattern.stops.lastIndex(of: last), i != j else {
+            guard let j = pattern.stops.lastIndex(of: last), i != j, i < j || !line.isOneWay(pattern) else {
                 elsewhere.formUnion([pattern.from, pattern.to])
                 continue
             }
@@ -195,6 +210,13 @@ struct RoutePlanner {
         }
         let minutes = zip(stops, stops.dropFirst()).map { Self.minutes($0, $1) }.reduce(0, +)
         return Ride(line: line, stops: stops, towards: towards, beyond: beyond, vias: vias, minutes: minutes)
+    }
+
+    /// 통로로 이어진 두 역 사이를 걷는 시간 어림: 1분에 75m.
+    static func walkMinutes(_ a: Station, _ b: Station) -> Double {
+        guard a != b else { return 0 }
+        let meters = CLLocation(latitude: a.lat, longitude: a.lng).distance(from: CLLocation(latitude: b.lat, longitude: b.lng))
+        return max(1, meters / 75)
     }
 
     /// 두 역 사이 시간 어림: 서 있는 30초에 시속 약 36km.

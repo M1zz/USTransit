@@ -51,6 +51,14 @@ struct Line: Codable, Identifiable {
     }
 }
 
+extension Line {
+    /// 고리 구간처럼 갈 때와 올 때 서는 역이 다른 갈래는 적힌 방향으로만 다닌다 (파리 7bis, 10호선).
+    /// 다른 교통수단은 갈래가 여럿이거나 같은 역이 두 이름으로 들어 있어 이렇게 가릴 수 없다.
+    func isOneWay(_ pattern: Pattern) -> Bool {
+        mode == "metro" && patterns.contains { $0.from == pattern.to && $0.to == pattern.from && Set($0.stops) != Set(pattern.stops) }
+    }
+}
+
 extension Line: Hashable {
     static func == (a: Line, b: Line) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
