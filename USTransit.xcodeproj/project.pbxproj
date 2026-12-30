@@ -26,7 +26,9 @@
 		C05EDD9B46D95EEA111811AC /* RoutePlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E3224F913C5E6EE411C3D24 /* RoutePlanner.swift */; };
 		DE1060319F1A1A36E124E93E /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455020ECCF8CA0B12FEF208B /* Components.swift */; };
 		E678BA26DD834D3BD0BB2DEE /* TransitIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81D610942E18840DDFD319ED /* TransitIntents.swift */; };
+		EDE8792D599258CD66DC7492 /* readings.json in Resources */ = {isa = PBXBuildFile; fileRef = E86732BB5E9F18C8652B017C /* readings.json */; };
 		F0D008CCCD0679B3AAB39B00 /* USTransitSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A70A72CD32771D38898DCF /* USTransitSpec.swift */; };
+		F3A6A47A37088F05968FC8F0 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0698C409CA3F9FF909CA93 /* GuideView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,9 +62,11 @@
 		A68A6BF03C095ADA3E2A018D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		ACDD9C08C02A78E2796CF424 /* network.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = network.json; sourceTree = "<group>"; };
 		C0A70A72CD32771D38898DCF /* USTransitSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USTransitSpec.swift; sourceTree = "<group>"; };
+		DD0698C409CA3F9FF909CA93 /* GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
 		E0DF5639EFFCEF122161D0E0 /* NetworkMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMapView.swift; sourceTree = "<group>"; };
 		E0EE8C91F91A2817E863935C /* USTransit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = USTransit.entitlements; sourceTree = "<group>"; };
 		E0FB6F15128A3D5EF183F893 /* City.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = City.swift; sourceTree = "<group>"; };
+		E86732BB5E9F18C8652B017C /* readings.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = readings.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -119,6 +123,7 @@
 			children = (
 				A13471C3E20E174727540618 /* AboutView.swift */,
 				455020ECCF8CA0B12FEF208B /* Components.swift */,
+				DD0698C409CA3F9FF909CA93 /* GuideView.swift */,
 				260DF90FEAB4577E91AA270A /* LinesView.swift */,
 				E0DF5639EFFCEF122161D0E0 /* NetworkMapView.swift */,
 				7D08330D703E037DE6A0EFDF /* PlannerView.swift */,
@@ -145,6 +150,7 @@
 				9294865FA21C2D2377389FA3 /* InfoPlist.xcstrings */,
 				A68A6BF03C095ADA3E2A018D /* Localizable.xcstrings */,
 				ACDD9C08C02A78E2796CF424 /* network.json */,
+				E86732BB5E9F18C8652B017C /* readings.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -235,8 +241,14 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				de,
 				en,
+				es,
+				fr,
+				ja,
 				ko,
+				"zh-Hans",
+				"zh-Hant",
 			);
 			mainGroup = C36292A40E2765A42357F0EB;
 			minimizedProjectReferenceProxies = 1;
@@ -265,6 +277,7 @@
 				B8773A3D8D1878D9A4F38BA8 /* Localizable.xcstrings in Resources */,
 				A7851660675C4AE3D090B281 /* PrivacyInfo.xcprivacy in Resources */,
 				07EA159B61BB81B4642F32B7 /* network.json in Resources */,
+				EDE8792D599258CD66DC7492 /* readings.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -278,6 +291,7 @@
 				494A350E806D7C0C65D5EE62 /* AboutView.swift in Sources */,
 				4A726562A58544BF8B7123F3 /* City.swift in Sources */,
 				DE1060319F1A1A36E124E93E /* Components.swift in Sources */,
+				F3A6A47A37088F05968FC8F0 /* GuideView.swift in Sources */,
 				5665DC87F6FA51EB0158E075 /* LinesView.swift in Sources */,
 				4A9E7B7511CA2E987AF1FF27 /* Network.swift in Sources */,
 				037D5B6F41ADE2CB09FCD0BD /* NetworkMapView.swift in Sources */,

@@ -18,6 +18,24 @@ final class RoutePlannerTests: XCTestCase {
         for station in network.stations { XCTAssertFalse(network.lines(at: station).isEmpty, station.name) }
     }
 
+    /// 공항과 가 볼 곳은 모두 실제 역이어야 고를 수 있다.
+    func testPlacesAreKnownStations() {
+        XCTAssertFalse(City.places.isEmpty)
+        XCTAssertEqual(Set(City.places.map(\.id)).count, City.places.count)
+        for place in City.places { XCTAssertNotNil(network.station(place.id), place.id) }
+        XCTAssertEqual(Set(City.guide.map(\.symbol)).count, City.guide.count)
+    }
+
+    /// 읽는 소리 자료는 언어마다 모든 역을 담고, 중국어는 간체와 번체를 가려 고른다.
+    func testReadingsCoverEveryStation() {
+        let bundle = Bundle(for: Network.self)
+        for language in ["ko", "ja", "zh-Hans", "zh-Hant-TW"] {
+            let readings = Network.readings(in: bundle, languages: [language])
+            for station in network.stations { XCTAssertFalse((readings[station.id] ?? "").isEmpty, "\(language) \(station.name)") }
+        }
+        XCTAssertNotEqual(Network.readings(in: bundle, languages: ["zh-Hans"]), Network.readings(in: bundle, languages: ["zh-Hant"]))
+    }
+
     func testKnownTripIsFound() throws {
         let from = try XCTUnwrap(network.station("701")), to = try XCTUnwrap(network.station("142"))
         let routes = planner.routes(from: from, to: to)

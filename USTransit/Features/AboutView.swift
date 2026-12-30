@@ -9,6 +9,7 @@ struct AboutView: View {
                 Section {
                     Text("어느 행선지 열차를 타야 하는지 알려 드려요").font(.title2.weight(.heavy))
                 }
+                Section { GuideLink() }
                 Section(City.fearsTitle) {
                     ForEach(City.fears, id: \.symbol) { fear in
                         Label(fear.text, systemImage: fear.symbol).font(.body)
