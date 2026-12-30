@@ -114,22 +114,6 @@
         }
       }
     },
-    "역 이름" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Station name"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "역 이름"
-          }
-        }
-      }
-    },
     "닫기" : {
       "localizations" : {
         "en" : {
@@ -780,6 +764,486 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "길 찾기"
+          }
+        }
+      }
+    },
+    "공항과 가 볼 곳" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Airports and sights"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공항과 가 볼 곳"
+          }
+        }
+      }
+    },
+    "모든 역" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All stations"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 역"
+          }
+        }
+      }
+    },
+    "역이나 가 볼 곳" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Station or sight"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "역이나 가 볼 곳"
+          }
+        }
+      }
+    },
+    "처음 타는 사람 안내" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First-time rider guide"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음 타는 사람 안내"
+          }
+        }
+      }
+    },
+    "뉴욕 지하철 처음 타기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first subway ride"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뉴욕 지하철 처음 타기"
+          }
+        }
+      }
+    },
+    "JFK 공항 (A 열차, 에어트레인으로 갈아타요)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JFK Airport (A train, change to AirTrain)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JFK 공항 (A 열차, 에어트레인으로 갈아타요)"
+          }
+        }
+      }
+    },
+    "JFK 공항 (E, J, Z 열차, 에어트레인으로 갈아타요)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JFK Airport (E, J, Z trains, change to AirTrain)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JFK 공항 (E, J, Z 열차, 에어트레인으로 갈아타요)"
+          }
+        }
+      }
+    },
+    "라과디아 공항 (Q70 버스로 갈아타요)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LaGuardia Airport (change to the Q70 bus)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라과디아 공항 (Q70 버스로 갈아타요)"
+          }
+        }
+      }
+    },
+    "타임스 스퀘어" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Times Square"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "타임스 스퀘어"
+          }
+        }
+      }
+    },
+    "그랜드 센트럴 터미널" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grand Central Terminal"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그랜드 센트럴 터미널"
+          }
+        }
+      }
+    },
+    "엠파이어 스테이트 빌딩" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empire State Building"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "엠파이어 스테이트 빌딩"
+          }
+        }
+      }
+    },
+    "자유의 여신상 배 타는 곳" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statue of Liberty ferry"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자유의 여신상 배 타는 곳"
+          }
+        }
+      }
+    },
+    "9/11 메모리얼, 원 월드 트레이드 센터" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "9/11 Memorial and One World Trade Center"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "9/11 메모리얼, 원 월드 트레이드 센터"
+          }
+        }
+      }
+    },
+    "센트럴 파크, 자연사박물관" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Central Park and the Museum of Natural History"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "센트럴 파크, 자연사박물관"
+          }
+        }
+      }
+    },
+    "메트로폴리탄 미술관" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Metropolitan Museum of Art"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메트로폴리탄 미술관"
+          }
+        }
+      }
+    },
+    "뉴욕 현대미술관 (MoMA)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Museum of Modern Art (MoMA)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뉴욕 현대미술관 (MoMA)"
+          }
+        }
+      }
+    },
+    "브루클린 브리지" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brooklyn Bridge"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "브루클린 브리지"
+          }
+        }
+      }
+    },
+    "코니아일랜드" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coney Island"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코니아일랜드"
+          }
+        }
+      }
+    },
+    "카드나 휴대폰을 대면 타요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a card or phone to ride"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드나 휴대폰을 대면 타요"
+          }
+        }
+      }
+    },
+    "개찰구의 OMNY 화면에 비접촉 결제가 되는 카드나 휴대폰을 대세요. 나갈 때는 찍지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a contactless card or your phone on the OMNY reader at the turnstile. You don't tap when you leave."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개찰구의 OMNY 화면에 비접촉 결제가 되는 카드나 휴대폰을 대세요. 나갈 때는 찍지 않습니다."
+          }
+        }
+      }
+    },
+    "Uptown 과 Downtown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uptown and Downtown"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uptown 과 Downtown"
+          }
+        }
+      }
+    },
+    "맨해튼에서 Uptown 은 북쪽(브롱크스, 퀸스 쪽), Downtown 은 남쪽(브루클린 쪽)으로 가는 열차입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Manhattan, Uptown trains run north toward the Bronx and Queens, and Downtown trains run south toward Brooklyn."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "맨해튼에서 Uptown 은 북쪽(브롱크스, 퀸스 쪽), Downtown 은 남쪽(브루클린 쪽)으로 가는 열차입니다."
+          }
+        }
+      }
+    },
+    "방향마다 입구가 따로인 역이 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some entrances serve one direction only"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방향마다 입구가 따로인 역이 있어요"
+          }
+        }
+      }
+    },
+    "계단 위 표지판에 Uptown only 나 Downtown only 라고 적혀 있으면 그 방향 승강장으로만 갑니다. 카드를 대기 전에 확인하세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the sign over the stairs says Uptown only or Downtown only, that entrance leads to one platform. Check before you tap."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계단 위 표지판에 Uptown only 나 Downtown only 라고 적혀 있으면 그 방향 승강장으로만 갑니다. 카드를 대기 전에 확인하세요."
+          }
+        }
+      }
+    },
+    "Local 과 Express" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local and Express"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local 과 Express"
+          }
+        }
+      }
+    },
+    "Express 는 큰 역에만 서고 Local 은 모든 역에 섭니다. 같은 색 노선이라도 글자나 숫자가 다르면 서는 역이 달라요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Express trains stop only at major stations and Local trains stop everywhere. Lines of the same colour with different letters or numbers stop at different stations."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Express 는 큰 역에만 서고 Local 은 모든 역에 섭니다. 같은 색 노선이라도 글자나 숫자가 다르면 서는 역이 달라요."
+          }
+        }
+      }
+    },
+    "주말과 밤에는 다니는 길이 바뀌어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service changes on weekends and at night"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주말과 밤에는 다니는 길이 바뀌어요"
+          }
+        }
+      }
+    },
+    "공사로 노선이 바뀌는 일이 잦습니다. 역에 붙은 안내문과 방송을 함께 확인하세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Construction often reroutes trains. Check the posters in the station and listen to announcements."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공사로 노선이 바뀌는 일이 잦습니다. 역에 붙은 안내문과 방송을 함께 확인하세요."
+          }
+        }
+      }
+    },
+    "공항은 지하철이 바로 가지 않아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The subway doesn't go straight to the airports"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공항은 지하철이 바로 가지 않아요"
+          }
+        }
+      }
+    },
+    "JFK 공항은 에어트레인으로, 라과디아 공항은 버스로 갈아타야 합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change to the AirTrain for JFK and to a bus for LaGuardia."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JFK 공항은 에어트레인으로, 라과디아 공항은 버스로 갈아타야 합니다."
           }
         }
       }

@@ -43,6 +43,7 @@ struct PlannerView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                Section { GuideLink() }
             }
             .navigationTitle(City.appName)
             .navigationDestination(for: Route.self) { RouteDetailView(route: $0) }

@@ -72,7 +72,7 @@ struct Wrap: Layout {
     }
 }
 
-/// 역 고르기: 이름으로 찾는다.
+/// 역 고르기: 이름으로 찾는다. 역 이름을 모르는 사람은 공항과 가 볼 곳에서 고른다.
 struct StationPicker: View {
     let title: LocalizedStringKey
     let onPick: (Station) -> Void
@@ -80,33 +80,81 @@ struct StationPicker: View {
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
 
-    private var results: [Station] {
+    private var trimmed: String { query.trimmingCharacters(in: .whitespaces) }
+
+    private var places: [(place: City.Place, station: Station)] {
+        City.places.compactMap { place in
+            guard let station = Network.shared.station(place.id) else { return nil }
+            guard trimmed.isEmpty || matches(String(localized: place.name)) || matches(station.name) else { return nil }
+            return (place, station)
+        }
+    }
+
+    private var stations: [Station] {
         let all = Network.shared.stations
-        let q = query.trimmingCharacters(in: .whitespaces)
-        guard !q.isEmpty else { return all }
-        return all.filter { $0.name.range(of: q, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
+        guard !trimmed.isEmpty else { return all }
+        return all.filter { matches($0.name) }
+    }
+
+    /// 찾는 말이 이 글에 들어 있는지: 대소문자와 악센트는 가리지 않는다.
+    private func matches(_ text: String) -> Bool {
+        text.range(of: trimmed, options: [.caseInsensitive, .diacriticInsensitive]) != nil
     }
 
     var body: some View {
         NavigationStack {
-            List(results) { station in
-                Button {
-                    onPick(station)
-                    dismiss()
-                } label: {
-                    StationRow(station: station)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
+            List {
+                if !places.isEmpty {
+                    Section("공항과 가 볼 곳") {
+                        ForEach(places, id: \.place.id) { item in
+                            row(item.station) { PlaceRow(place: item.place, station: item.station) }
+                        }
+                    }
                 }
-                .buttonStyle(.plain)
+                Section(places.isEmpty ? "" : "모든 역") {
+                    ForEach(stations) { station in
+                        row(station) { StationRow(station: station) }
+                    }
+                }
             }
             .listStyle(.plain)
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "역 이름")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "역이나 가 볼 곳")
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } }
             }
         }
+    }
+
+    private func row(_ station: Station, @ViewBuilder label: () -> some View) -> some View {
+        Button {
+            onPick(station)
+            dismiss()
+        } label: {
+            label()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// 가 볼 곳 한 줄: 곳 이름이 크게, 내릴 역은 옅게.
+struct PlaceRow: View {
+    let place: City.Place
+    let station: Station
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(place.name).font(.body.weight(.semibold))
+                Text(station.name).font(.body).foregroundStyle(.secondary)
+                LineBadges(lines: Network.shared.lines(at: station))
+            }
+        } icon: {
+            Image(systemName: place.symbol).foregroundStyle(.tint)
+        }
+        .padding(.vertical, 2)
     }
 }

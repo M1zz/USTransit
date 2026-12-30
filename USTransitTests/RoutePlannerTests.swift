@@ -18,6 +18,14 @@ final class RoutePlannerTests: XCTestCase {
         for station in network.stations { XCTAssertFalse(network.lines(at: station).isEmpty, station.name) }
     }
 
+    /// 공항과 가 볼 곳은 모두 실제 역이어야 고를 수 있다.
+    func testPlacesAreKnownStations() {
+        XCTAssertFalse(City.places.isEmpty)
+        XCTAssertEqual(Set(City.places.map(\.id)).count, City.places.count)
+        for place in City.places { XCTAssertNotNil(network.station(place.id), place.id) }
+        XCTAssertEqual(Set(City.guide.map(\.symbol)).count, City.guide.count)
+    }
+
     func testKnownTripIsFound() throws {
         let from = try XCTUnwrap(network.station("701")), to = try XCTUnwrap(network.station("142"))
         let routes = planner.routes(from: from, to: to)
