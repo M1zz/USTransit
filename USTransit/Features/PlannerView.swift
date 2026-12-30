@@ -4,6 +4,9 @@ import SwiftUI
 struct PlannerView: View {
     @AppStorage("planner.from") private var fromID = ""
     @AppStorage("planner.to") private var toID = ""
+    /// 가 볼 곳 이름으로 골랐는가: 누른 이름을 그대로 보여 준다
+    @AppStorage("planner.from.isPlace") private var fromIsPlace = false
+    @AppStorage("planner.to.isPlace") private var toIsPlace = false
     @State private var picking: Field?
     @State private var path: [Route] = []
 
@@ -20,13 +23,13 @@ struct PlannerView: View {
         NavigationStack(path: $path) {
             List {
                 Section {
-                    field("출발", station: from) { picking = .from }
-                    field("도착", station: to) { picking = .to }
+                    field("출발", station: from, isPlace: fromIsPlace) { picking = .from }
+                    field("도착", station: to, isPlace: toIsPlace) { picking = .to }
                 }
                 if let from, let to {
                     let routes = Self.planner.routes(from: from, to: to)
                     if routes.isEmpty {
-                        Section { Text("길을 찾지 못했어요").font(.body).foregroundStyle(.secondary) }
+                        Section { Text(noRouteText(from, to)).font(.body).foregroundStyle(.secondary) }
                     } else {
                         Section {
                             ForEach(Array(routes.enumerated()), id: \.element.id) { i, route in
@@ -51,6 +54,7 @@ struct PlannerView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         (fromID, toID) = (toID, fromID)
+                        (fromIsPlace, toIsPlace) = (toIsPlace, fromIsPlace)
                     } label: {
                         Image(systemName: "arrow.up.arrow.down")
                     }
@@ -59,8 +63,8 @@ struct PlannerView: View {
                 }
             }
             .sheet(item: $picking) { field in
-                StationPicker(title: field == .from ? "출발" : "도착") { station in
-                    if field == .from { fromID = station.id } else { toID = station.id }
+                StationPicker(title: field == .from ? "출발" : "도착") { station, isPlace in
+                    if field == .from { (fromID, fromIsPlace) = (station.id, isPlace) } else { (toID, toIsPlace) = (station.id, isPlace) }
                 }
             }
             #if DEBUG
@@ -74,12 +78,22 @@ struct PlannerView: View {
         }
     }
 
-    private func field(_ title: LocalizedStringKey, station: Station?, action: @escaping () -> Void) -> some View {
+    private func noRouteText(_ from: Station, _ to: Station) -> LocalizedStringKey {
+        if from == to { return "출발과 도착이 같은 역이에요" }
+        return from.group == to.group ? "통로로 이어진 역이에요. 열차를 타지 않고 걸어가세요" : "길을 찾지 못했어요"
+    }
+
+    private func field(_ title: LocalizedStringKey, station: Station?, isPlace: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.body).foregroundStyle(.secondary)
                 if let station {
-                    Text(station.name).font(.title2.weight(.heavy)).foregroundStyle(.primary)
+                    if isPlace, let place = City.places.first(where: { $0.id == station.id }) {
+                        Text(place.name).font(.title2.weight(.heavy)).foregroundStyle(.primary)
+                        Text(station.name).font(.body).foregroundStyle(.secondary)
+                    } else {
+                        Text(station.name).font(.title2.weight(.heavy)).foregroundStyle(.primary)
+                    }
                     StationReading(station: station)
                 } else {
                     Text("역을 고르세요").font(.title2.weight(.heavy)).foregroundStyle(.tint)
@@ -124,6 +138,9 @@ struct RouteDetailView: View {
 
     var body: some View {
         List {
+            if let station = route.walkToBoard {
+                walk("걸어서 \(station.name) 역으로 가서 타세요")
+            }
             ForEach(Array(route.rides.enumerated()), id: \.element.id) { i, ride in
                 if i > 0 { transfer(from: route.rides[i - 1].alighting, to: ride.boarding) }
                 Section {
@@ -166,9 +183,19 @@ struct RouteDetailView: View {
                     }
                 }
             }
+            if route.walksAtEnd {
+                walk("걸어서 \(route.to.name) 역까지 가세요")
+            }
         }
         .navigationTitle(route.transferText)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// 타기 전이나 내린 뒤, 통로로 이어진 옆 역까지 걷는 한 줄
+    private func walk(_ text: LocalizedStringKey) -> some View {
+        Section {
+            Label { Text(text).font(.body.weight(.bold)) } icon: { Image(systemName: "figure.walk") }
+        }
     }
 
     private func transfer(from: Station, to: Station) -> some View {

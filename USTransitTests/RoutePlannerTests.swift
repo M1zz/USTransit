@@ -89,6 +89,21 @@ final class RoutePlannerTests: XCTestCase {
         XCTAssertTrue(a.takes(sign: "Lefferts Blvd"))
         XCTAssertTrue(a.takes(sign: "Far Rockaway"))
     }
+    /// 옆 역에서 타거나 내리는 길은 걷는다고 말한다.
+    func testChosenStationsAreKeptOrExplained() throws {
+        let hub = try XCTUnwrap(network.station(City.places[0].id))
+        for from in network.stations where from.group != hub.group && !network.linked(to: from).isEmpty {
+            for (a, b) in [(from, hub), (hub, from)] {
+                for route in planner.routes(from: a, to: b) {
+                    XCTAssertEqual(route.from, a)
+                    XCTAssertEqual(route.to, b)
+                    XCTAssertEqual(route.walkToBoard == nil, route.rides[0].boarding == a, a.name)
+                    XCTAssertEqual(route.walksAtEnd, route.rides[route.rides.count - 1].alighting != b, b.name)
+                }
+            }
+        }
+    }
+
     /// 이 노선을 한 번 타고 가는 구간.
     private func ride(_ from: String, _ to: String, line: String) throws -> Ride {
         let a = try XCTUnwrap(network.station(from)), b = try XCTUnwrap(network.station(to))

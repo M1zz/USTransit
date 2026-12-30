@@ -87,7 +87,8 @@ struct Wrap: Layout {
 /// 역 고르기: 이름으로 찾는다. 역 이름을 모르는 사람은 공항과 가 볼 곳에서 고른다.
 struct StationPicker: View {
     let title: LocalizedStringKey
-    let onPick: (Station) -> Void
+    /// 고른 역. 가 볼 곳 줄을 눌렀으면 참을 함께 준다.
+    let onPick: (Station, Bool) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
@@ -119,13 +120,13 @@ struct StationPicker: View {
                 if !places.isEmpty {
                     Section("공항과 가 볼 곳") {
                         ForEach(places, id: \.place.id) { item in
-                            row(item.station) { PlaceRow(place: item.place, station: item.station) }
+                            row(item.station, isPlace: true) { PlaceRow(place: item.place, station: item.station) }
                         }
                     }
                 }
                 Section(places.isEmpty ? "" : "모든 역") {
                     ForEach(stations) { station in
-                        row(station) { StationRow(station: station) }
+                        row(station, isPlace: false) { StationRow(station: station) }
                     }
                 }
             }
@@ -139,9 +140,9 @@ struct StationPicker: View {
         }
     }
 
-    private func row(_ station: Station, @ViewBuilder label: () -> some View) -> some View {
+    private func row(_ station: Station, isPlace: Bool, @ViewBuilder label: () -> some View) -> some View {
         Button {
-            onPick(station)
+            onPick(station, isPlace)
             dismiss()
         } label: {
             label()

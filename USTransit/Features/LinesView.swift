@@ -105,6 +105,8 @@ struct StationView: View {
     let station: Station
     @AppStorage("planner.from") private var fromID = ""
     @AppStorage("planner.to") private var toID = ""
+    @AppStorage("planner.from.isPlace") private var fromIsPlace = false
+    @AppStorage("planner.to.isPlace") private var toIsPlace = false
     @AppStorage("tab") private var tab = "planner"
 
     var body: some View {
@@ -117,11 +119,11 @@ struct StationView: View {
             }
             Section {
                 Button("여기서 출발") {
-                    fromID = station.id
+                    (fromID, fromIsPlace) = (station.id, false)
                     tab = "planner"
                 }
                 Button("여기로 도착") {
-                    toID = station.id
+                    (toID, toIsPlace) = (station.id, false)
                     tab = "planner"
                 }
             }
