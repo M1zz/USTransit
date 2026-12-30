@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "docs" / "screenshots" / "raw"
 OUT = ROOT / "docs" / "screenshots" / "marketing"
 W, H = 1242, 2688
-LOCALES = ["ko", "en"]
+LOCALES = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de"]
 
 # (파일 이름, 원본 화면, 배치): 순서가 스토어 순서이고 shots[] 순서와 같다
 SLIDES = [
@@ -39,7 +39,31 @@ SHOTS = {'ko': [('어느 열차를 타야 할까요?', '출발역과 도착역�
  'en': [('Which train is yours?', 'Pick two stations and see the way'),
         ('Match the platform sign', 'See the exact line and destination to look for'),
         ('Every line, every terminal', 'All New York City subway lines and where they end'),
-        ('All stations on one map', '463 stations in their line colors')]}
+        ('All stations on one map', '463 stations in their line colors')],
+ 'ja': [('どの列車に乗る？', '出発駅と到着駅を選ぶだけで行き方がわかります'),
+        ('案内表示の行き先そのまま', '乗る路線と行き先を英語のまま表示します'),
+        ('路線ごとの行き先', 'ニューヨーク地下鉄の全路線と行き先'),
+        ('マップで駅をひと目で', '路線の色のまま、ニューヨークの463駅')],
+ 'zh-Hans': [('该上哪一趟车？', '选好出发站和到达站，就告诉你怎么走'),
+             ('和显示屏上的终点站一样', '要坐的线路和终点站按英文原样显示'),
+             ('每条线路开往哪里', '纽约地铁的全部线路和终点站'),
+             ('地图上看遍所有车站', '按线路颜色显示纽约 463 个车站')],
+ 'zh-Hant': [('該搭哪一班車？', '選好出發站和抵達站，就告訴你怎麼走'),
+             ('和看板上的終點一樣', '要搭的路線和終點照英文原樣顯示'),
+             ('每條路線開往哪裡', '紐約地鐵的所有路線和終點'),
+             ('地圖上一次看完車站', '依路線顏色顯示紐約 463 個車站')],
+ 'es': [('¿Qué tren es el tuyo?', 'Elige dos estaciones y verás el camino'),
+           ('Igual que en el panel', 'La línea y el destino exactos que debes buscar'),
+           ('Cada línea y su destino', 'Todas las líneas del metro de Nueva York'),
+           ('Todas las estaciones', '463 estaciones con el color de su línea')],
+ 'fr': [('Quel train prendre ?', 'Choisissez deux stations et suivez le trajet'),
+           ('Comme sur le panneau', 'La ligne et la destination exactes à repérer'),
+           ('Chaque ligne, chaque terminus', 'Toutes les lignes du métro de New York'),
+           ('Toutes les stations', '463 stations aux couleurs de leur ligne')],
+ 'de': [('Welcher Zug ist deiner?', 'Wähle zwei Stationen und sieh den Weg'),
+           ('Wie auf der Anzeige', 'Genau die Linie und das Fahrtziel, auf die du achtest'),
+           ('Jede Linie, jedes Ziel', 'Alle Linien der New Yorker Subway'),
+           ('Alle Stationen im Blick', '463 Stationen in ihren Linienfarben')]}
 
 BASE_CSS = f"""
 * {{ margin:0; padding:0; box-sizing:border-box; }}

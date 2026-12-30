@@ -29,10 +29,22 @@ SPEC = {
 
 # 문구: 헤더는 한 가지 약속(소개 페이지 첫 문장과 같은 말), 검색 결과는 스크린샷 1장과 같은 이야기.
 #   header: [눈썹글, 헤드라인] · search: [눈썹글, 헤드라인, 보조 한 줄]. 눈썹글은 검색창에 칠 말.
-LOCALES = ["ko", "en"]
+LOCALES = ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de"]
 COPY = {'ko': {'header': ('뉴욕 지하철 여행', '어느 열차를 타야 할까요?'), 'search': ('뉴욕 지하철 길찾기', '전광판의 행선지<br>그대로', '타야 하는 열차를 영어 그대로 보여 줘요')},
  'en': {'header': ('New York by subway', 'Which train is yours?'),
-        'search': ('NYC subway route finder', 'Match the<br>platform sign', 'See the exact line and destination')}}
+        'search': ('NYC subway route finder', 'Match the<br>platform sign', 'See the exact line and destination')},
+ 'ja': {'header': ('ニューヨーク地下鉄の旅', 'どの列車に乗る？'),
+        'search': ('ニューヨーク地下鉄の乗り換え', '案内表示の<br>行き先そのまま', '乗る列車を英語のまま表示します')},
+ 'zh-Hans': {'header': ('坐地铁游纽约', '该上哪一趟车？'),
+             'search': ('纽约地铁路线查询', '和显示屏上的<br>终点站一样', '要坐的列车按英文原样显示')},
+ 'zh-Hant': {'header': ('搭地鐵玩紐約', '該搭哪一班車？'),
+             'search': ('紐約地鐵路線查詢', '和看板上的<br>終點一樣', '要搭的列車照英文原樣顯示')},
+ 'es': {'header': ('Nueva York en metro', '¿Qué tren es el tuyo?'),
+           'search': ('Metro de Nueva York', 'Igual que<br>en el panel', 'La línea y el destino exactos')},
+ 'fr': {'header': ('New York en métro', 'Quel train prendre ?'),
+           'search': ('Métro de New York', 'Comme sur<br>le panneau', 'La ligne et la destination exactes')},
+ 'de': {'header': ('New York mit der Subway', 'Welcher Zug ist deiner?'),
+           'search': ('Subway in New York', 'Wie auf der<br>Anzeige', 'Genau die Linie und das Fahrtziel')}}
 
 
 def copy(lang, kind):

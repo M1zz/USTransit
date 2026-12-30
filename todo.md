@@ -14,3 +14,6 @@
 - [ ] 전광판이 줄여 쓰는 이름 별명 자료 (파리: "Montreuil" = Mairie de Montreuil, "Asnières Gennevilliers" = Les Courtilles. 뉴욕: 출퇴근 시간에만 가는 행선지 "A Rockaway Park" 는 자료에 없다)
 - [x] 첫 출시 준비: 스토어 문구, 릴리즈 노트, 지원 · 개인정보 페이지, 핵심 기능 시험
 - [ ] 첫 출시: App Store Connect 앱 기록, 연령 등급 · 개인정보 라벨 신고(사람), 심사 제출
+- [x] 스토어 준비 여섯 언어(ja, zh-Hans, zh-Hant, es-ES, fr-FR, de-DE): 스토어 문구, 2026.53.2 릴리즈 노트, 소개 · 지원 · 개인정보 페이지, 그림 스크립트 문구
+- [ ] 여섯 언어 원본 화면 찍기와 마케팅 스크린샷, 헤더 · 검색 결과 그림 만들기 (docs/screenshots/raw/<로케일>/ 가 아직 없다)
+- [ ] AppShortcuts.xcstrings 와 InfoPlist.xcstrings 에 여섯 언어 채우기 (Siri 부르는 말, 홈 화면 앱 이름)
