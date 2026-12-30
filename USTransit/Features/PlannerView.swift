@@ -131,6 +131,14 @@ struct RouteDetailView: View {
                         }
                     }
                     .padding(.vertical, 4)
+                    // 끝까지 안 가는 열차: 내릴 역 뒤에서 멈추면 타도 된다
+                    if ride.beyond.count > 1 {
+                        DisclosureGroup {
+                            ForEach(ride.beyond.dropLast(), id: \.self) { Text($0).font(.body) }
+                        } label: {
+                            Text("이 역까지만 가는 열차도 돼요").font(.body)
+                        }
+                    }
                     DisclosureGroup {
                         ForEach(ride.stops.dropFirst().dropLast()) { Text($0.name).font(.body) }
                     } label: {

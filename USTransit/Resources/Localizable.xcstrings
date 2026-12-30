@@ -689,6 +689,16 @@
           }
         }
       }
+    },
+    "이 역까지만 가는 열차도 돼요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trains that end at these stations work too"
+          }
+        }
+      }
     }
   }
 }

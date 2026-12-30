@@ -6,13 +6,34 @@ struct Ride: Hashable, Identifiable {
     let line: Line
     let stops: [Station]
     /// 타도 되는 열차의 행선지: 이 가운데 하나가 적힌 열차는 내릴 역까지 간다.
+    /// 같은 끝으로 가도 내릴 역을 안 지나는 갈래가 있으면 전광판처럼 경유지를 붙인다 ("Morden via Bank").
     let towards: [String]
+    /// 내릴 역 뒤의 역들. 끝까지 안 가고 여기서 멈추는 열차도 내릴 역까지는 간다 ("Tower Hill").
+    let beyond: [String]
+    /// 내릴 역을 지나는 갈래의 경유지. 비어 있으면 경유지를 가리지 않는다.
+    let vias: [String]
     let minutes: Double
 
     var id: String { "\(line.id):\(stops.map(\.id).joined(separator: ","))" }
     var boarding: Station { stops[0] }
     var alighting: Station { stops[stops.count - 1] }
     var stopCount: Int { stops.count - 1 }
+
+    /// 전광판에 적힌 행선지("Tower Hill", "Edgware via Bank")의 열차가 내릴 역까지 가는가.
+    func takes(sign: String) -> Bool {
+        let parts = Self.key(sign).components(separatedBy: " via ")
+        if parts.count > 1, !vias.isEmpty, !vias.contains(where: { Self.key($0) == parts[1] }) { return false }
+        return ([alighting.name] + beyond).contains { name in Self.names(name).contains(parts[0]) }
+    }
+
+    /// 전광판은 긴 이름의 한쪽만 적기도 한다: "Coney Island-Stillwell Av" 는 "Stillwell Av".
+    private static func names(_ name: String) -> [String] {
+        [key(name)] + name.split(separator: "-").map { key(String($0)) }
+    }
+
+    private static func key(_ text: String) -> String {
+        text.lowercased().replacingOccurrences(of: "center", with: "ctr").trimmingCharacters(in: .whitespaces)
+    }
 }
 
 struct Route: Hashable, Identifiable {
@@ -132,17 +153,48 @@ struct RoutePlanner {
     }
 
     private func ride(_ run: [Int]) -> Ride {
-        let line = network.lines[nodes[run[0]].line]
-        let stops = run.compactMap(station(at:))
-        var towards: [String] = []
+        ride(on: network.lines[nodes[run[0]].line], stops: run.compactMap(station(at:)))
+    }
+
+    /// 이 노선을 한 번 타고 가는 구간. 두 역을 잇는 갈래가 없으면 nil.
+    func ride(on lineID: String, from: Station, to: Station) -> Ride? {
+        guard let line = network.lines.first(where: { $0.id == lineID }) else { return nil }
         for pattern in line.patterns {
-            guard let i = pattern.stops.firstIndex(of: stops[0].id),
-                  let j = pattern.stops.lastIndex(of: stops[stops.count - 1].id), i != j else { continue }
-            let end = i < j ? pattern.to : pattern.from
-            if !towards.contains(end) { towards.append(end) }
+            guard let i = pattern.stops.firstIndex(of: from.id), let j = pattern.stops.lastIndex(of: to.id), i != j else { continue }
+            let ids = i < j ? Array(pattern.stops[i...j]) : Array(pattern.stops[j...i].reversed())
+            return ride(on: line, stops: ids.compactMap(network.station))
+        }
+        return nil
+    }
+
+    private func ride(on line: Line, stops: [Station]) -> Ride {
+        let first = stops[0].id, last = stops[stops.count - 1].id
+        // 내릴 역까지 가는 갈래: 끝, 경유지, 내릴 역 뒤의 역들
+        var reaching: [(end: String, via: String?, rest: [String])] = []
+        // 타는 역은 지나지만 내릴 역에는 안 가는 갈래의 끝
+        var elsewhere = Set<String>()
+        for pattern in line.patterns {
+            guard let i = pattern.stops.firstIndex(of: first) else { continue }
+            guard let j = pattern.stops.lastIndex(of: last), i != j else {
+                elsewhere.formUnion([pattern.from, pattern.to])
+                continue
+            }
+            let rest = i < j ? Array(pattern.stops[(j + 1)...]) : Array(pattern.stops[..<j].reversed())
+            reaching.append((i < j ? pattern.to : pattern.from, pattern.via, rest))
+        }
+        var towards: [String] = []
+        var beyond: [String] = []
+        var vias: [String] = []
+        for r in reaching {
+            // 끝 이름만으로 가릴 수 없을 때만 경유지를 붙인다
+            let needsVia = elsewhere.contains(r.end)
+            let label = needsVia ? r.via.map { "\(r.end) via \($0)" } ?? r.end : r.end
+            if !towards.contains(label) { towards.append(label) }
+            if needsVia, let via = r.via, !vias.contains(via) { vias.append(via) }
+            for name in r.rest.compactMap({ network.station($0)?.name }) where !beyond.contains(name) { beyond.append(name) }
         }
         let minutes = zip(stops, stops.dropFirst()).map { Self.minutes($0, $1) }.reduce(0, +)
-        return Ride(line: line, stops: stops, towards: towards, minutes: minutes)
+        return Ride(line: line, stops: stops, towards: towards, beyond: beyond, vias: vias, minutes: minutes)
     }
 
     /// 두 역 사이 시간 어림: 서 있는 30초에 시속 약 36km.

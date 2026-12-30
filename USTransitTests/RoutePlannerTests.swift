@@ -53,6 +53,28 @@ final class RoutePlannerTests: XCTestCase {
         XCTAssertGreaterThan(found, sample.count)
     }
 
+    /// 실제 전광판 사진에서 읽은 행선지로 (위키미디어 공용):
+    /// File:23rd_St_IND_Sixth_Av_td_(2022-11-13)_04_-_PA-CIS.jpg "F Stillwell Av",
+    /// File:23rd_St_IND_Eighth_Av_td_(2018-11-23)_09_-_PA-CIS.jpg "E World Trade Ctr",
+    /// File:190_St_Station_downtown_arrival_display.agr.jpg "A Lefferts Blvd"
+    func testRealBoardDestinations() throws {
+        // 전광판은 긴 이름의 뒤쪽만 적는다: Coney Island-Stillwell Av 는 "Stillwell Av"
+        let f = try ride("D18", "F14", line: "F")
+        XCTAssertEqual(f.towards, ["Coney Island-Stillwell Av"])
+        XCTAssertTrue(f.takes(sign: "Stillwell Av"))
+        XCTAssertFalse(f.takes(sign: "Jamaica-179 St"))
+        let e = try ride("A30", "E01", line: "E")
+        XCTAssertTrue(e.takes(sign: "World Trade Ctr"))
+        let a = try ride("A05", "125", line: "A")
+        XCTAssertTrue(a.takes(sign: "Lefferts Blvd"))
+        XCTAssertTrue(a.takes(sign: "Far Rockaway"))
+    }
+    /// 이 노선을 한 번 타고 가는 구간.
+    private func ride(_ from: String, _ to: String, line: String) throws -> Ride {
+        let a = try XCTUnwrap(network.station(from)), b = try XCTUnwrap(network.station(to))
+        return try XCTUnwrap(planner.ride(on: line, from: a, to: b))
+    }
+
     /// 탄 구간이 그 노선의 한 갈래 위에 순서대로 놓여 있는가.
     private func runs(_ ride: Ride) -> Bool {
         let ids = ride.stops.map(\.id)

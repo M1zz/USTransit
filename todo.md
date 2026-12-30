@@ -10,3 +10,5 @@
 - [ ] LeeoKit 연결 (의견 보내기 · 앞으로 만들 기능)
 - [ ] 세 나라 앱의 같은 코드를 패키지 하나로 묶기
 - [ ] 실기기 빌드 (App ID 등록이 필요하다)
+- [x] 실제 전광판 사진으로 확인 (위키미디어 공용): 경유지("Morden via Bank")와 중간 종착 열차("Tower Hill")를 가린다
+- [ ] 전광판이 줄여 쓰는 이름 별명 자료 (파리: "Montreuil" = Mairie de Montreuil, "Asnières Gennevilliers" = Les Courtilles. 뉴욕: 출퇴근 시간에만 가는 행선지 "A Rockaway Park" 는 자료에 없다)
