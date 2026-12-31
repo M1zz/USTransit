@@ -568,7 +568,7 @@ https://m1zz.github.io/USTransit/de/
 
 3. How to use: no account, login or setup is needed. Open the app, tap From and pick a station or a place (airports and sights are listed at the top), tap To and pick the destination, then tap a route to see each ride and change. The Lines tab lists every line and its stations, the Map tab shows the network, and the About tab has the first-ride guide, the roadmap, feedback and data sources.
 
-4. External services: Station and line data come from the GTFS feed published by the Metropolitan Transportation Authority (MTA). The data is bundled in the app; the app does not call MTA servers. Route search runs on the device. Feedback that a user chooses to send, and anonymous usage counts, go to our own iCloud (CloudKit) container. There is no authentication service, payment processor, advertising or AI service.
+4. External services: Station and line data come from the GTFS feed published by the Metropolitan Transportation Authority (MTA). The data is bundled in the app; the app does not call MTA servers. The background map on the Map tab is Apple Maps, shown with MapKit. Route search runs on the device. Feedback that a user chooses to send, and anonymous usage counts, go to our own iCloud (CloudKit) container. There is no authentication service, payment processor, advertising or AI service.
 
 5. Regions: the app works the same way in every region. Only the display language changes (Korean, English, Japanese, Simplified and Traditional Chinese, Spanish, French, German).
 
